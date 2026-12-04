@@ -1,3 +1,85 @@
+
+# DUNGEON CODE
+# Створення персонажів гри
+
+# Функція створення героя
+def create_hero(name, stats):
+    hero = {
+        "name": name,
+        "hp": stats["hp"],
+        "attack": stats["attack"],
+        "defense": stats["defense"],
+        "level": stats["level"]
+    }
+
+    return hero
+
+
+# Характеристики першого персонажа — воїна
+warrior_stats = {
+    "hp": 120,
+    "attack": 18,
+    "defense": 15,
+    "level": 3
+}
+
+# Характеристики другого персонажа — мага
+mage_stats = {
+    "hp": 80,
+    "attack": 25,
+    "defense": 7,
+    "level": 3
+}
+
+
+# Створення персонажів
+warrior = create_hero("Артур", warrior_stats)
+mage = create_hero("Елара", mage_stats)
+
+
+# Функція виведення характеристик героя
+def show_hero(hero):
+    print("----------------------------")
+    print("Ім'я:", hero["name"])
+    print("Здоров'я:", hero["hp"])
+    print("Атака:", hero["attack"])
+    print("Захист:", hero["defense"])
+    print("Рівень:", hero["level"])
+    print("----------------------------")
+
+
+# Виведення інформації про персонажів
+print("       DUNGEON CODE")
+print("     СПИСОК ГЕРОЇВ")
+
+show_hero(warrior)
+show_hero(mage)
+
+
+# Початок гри
+print("\nВітаємо у грі Dungeon Code!")
+print("Наші герої вирушають досліджувати підземелля.")
+
+print("\nОберіть персонажа:")
+print("1 — Артур (Воїн)")
+print("2 — Елара (Маг)")
+
+choice = input("Ваш вибір: ")
+
+if choice == "1":
+    selected_hero = warrior
+elif choice == "2":
+    selected_hero = mage
+else:
+    selected_hero = None
+    print("Неправильний вибір!")
+
+if selected_hero:
+    print("\nВи обрали героя:", selected_hero["name"])
+    print("Герой готовий до пригод!")
+# Dungeon Code — навчальна текстова гра
+# Запуск: python main.py
+
 def show_intro():
     print("\n=== DUNGEON CODE ===")
     print("Ти — шукач пригод. Досліди підземелля, знайди скарб і виберися назовні.")
