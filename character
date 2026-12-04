@@ -1,0 +1,89 @@
+def show_intro():
+    print("\n=== DUNGEON CODE ===")
+    print("Ти — шукач пригод. Досліди підземелля, знайди скарб і виберися назовні.")
+    print("Керування: вводь номер потрібної дії.\n")
+
+
+def choose_action(question, options):
+    """Показує варіанти та повертає номер коректного вибору."""
+    print(question)
+    for number, option in enumerate(options, start=1):
+        print(f"{number}. {option}")
+    while True:
+        choice = input("> ").strip()
+        if choice.isdigit() and 1 <= int(choice) <= len(options):
+            return int(choice)
+        print(f"Введи число від 1 до {len(options)}.")
+
+
+def play_game():
+    show_intro()
+    name = input("Як тебе звати, мандрівнику? ").strip() or "Мандрівник"
+    treasures = 0
+    health = 3
+
+    print(f"\nВітаю, {name}! Ти стоїш перед входом до темного підземелля.")
+    path = choose_action(
+        "Куди вирушиш?",
+        ["До старої зали", "У вузький тунель"]
+    )
+
+    if path == 1:
+        print("\nУ залі ти знаходиш скриню.")
+        action = choose_action(
+            "Що зробиш?",
+            ["Відкрити скриню", "Обережно оглянути кімнату"]
+        )
+        if action == 1:
+            print("У скрині лежить старовинна монета!")
+            treasures += 1
+        else:
+            print("Ти помічаєш монету біля колони та забираєш її.")
+            treasures += 1
+    else:
+        print("\nТунель приводить тебе до підземного озера.")
+        action = choose_action(
+            "На березі щось блищить. Твоя дія:",
+            ["Оглянути знахідку", "Повернутися назад"]
+        )
+        if action == 1:
+            print("Це кристал підземелля! Ти додаєш його до скарбів.")
+            treasures += 1
+        else:
+            print("Ти вирішуєш не ризикувати й повертаєшся до виходу.")
+
+    print("\nПопереду — останні двері. На них загадка:")
+    print("Що використовують програмісти для збереження історії змін у коді?")
+    answer = input("Відповідь: ").strip().lower()
+    accepted = {"git", "система контролю версій", "систему контролю версій"}
+
+    if answer in accepted:
+        print("Правильно! Двері відчиняються.")
+        treasures += 1
+    else:
+        print("Двері не відчинилися, але ти знаходиш запасний вихід.")
+
+    print("\n=== РЕЗУЛЬТАТ ПРИГОДИ ===")
+    print(f"Гравець: {name}")
+    print(f"Зібрано скарбів: {treasures}")
+    print(f"Здоров'я: {health}")
+    if treasures >= 2:
+        print("Чудово! Ти успішно дослідив підземелля!")
+    else:
+        print("Пригода завершена. Спробуй ще раз, щоб знайти більше скарбів.")
+
+
+def main():
+    while True:
+        play_game()
+        again = choose_action(
+            "\nБажаєш зіграти ще раз?",
+            ["Так", "Ні"]
+        )
+        if again == 2:
+            print("Дякуємо за гру! До нових пригод!")
+            break
+
+
+if __name__ == "__main__":
+    main()
