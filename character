@@ -1,6 +1,7 @@
 
 # DUNGEON CODE
-# Створення персонажів гри
+# Створення персонажів та текстова гра
+
 
 # Функція створення героя
 def create_hero(name, stats):
@@ -11,11 +12,10 @@ def create_hero(name, stats):
         "defense": stats["defense"],
         "level": stats["level"]
     }
-
     return hero
 
 
-# Характеристики першого персонажа — воїна
+# Характеристики воїна
 warrior_stats = {
     "hp": 120,
     "attack": 18,
@@ -23,7 +23,7 @@ warrior_stats = {
     "level": 3
 }
 
-# Характеристики другого персонажа — мага
+# Характеристики мага
 mage_stats = {
     "hp": 80,
     "attack": 25,
@@ -31,10 +31,19 @@ mage_stats = {
     "level": 3
 }
 
+# Характеристики лучниці
+archer_stats = {
+    "hp": 100,
+    "attack": 22,
+    "defense": 10,
+    "level": 3
+}
+
 
 # Створення персонажів
 warrior = create_hero("Артур", warrior_stats)
 mage = create_hero("Елара", mage_stats)
+archer = create_hero("Ліра", archer_stats)
 
 
 # Функція виведення характеристик героя
@@ -48,63 +57,68 @@ def show_hero(hero):
     print("----------------------------")
 
 
-# Виведення інформації про персонажів
-print("       DUNGEON CODE")
-print("     СПИСОК ГЕРОЇВ")
-
-show_hero(warrior)
-show_hero(mage)
-
-
-# Початок гри
-print("\nВітаємо у грі Dungeon Code!")
-print("Наші герої вирушають досліджувати підземелля.")
-
-print("\nОберіть персонажа:")
-print("1 — Артур (Воїн)")
-print("2 — Елара (Маг)")
-
-choice = input("Ваш вибір: ")
-
-if choice == "1":
-    selected_hero = warrior
-elif choice == "2":
-    selected_hero = mage
-else:
-    selected_hero = None
-    print("Неправильний вибір!")
-
-if selected_hero:
-    print("\nВи обрали героя:", selected_hero["name"])
-    print("Герой готовий до пригод!")
-# Dungeon Code — навчальна текстова гра
-# Запуск: python main.py
-
+# Вступ до гри
 def show_intro():
     print("\n=== DUNGEON CODE ===")
     print("Ти — шукач пригод. Досліди підземелля, знайди скарб і виберися назовні.")
     print("Керування: вводь номер потрібної дії.\n")
 
 
+# Функція вибору дії
 def choose_action(question, options):
-    """Показує варіанти та повертає номер коректного вибору."""
     print(question)
+
     for number, option in enumerate(options, start=1):
         print(f"{number}. {option}")
+
     while True:
         choice = input("> ").strip()
+
         if choice.isdigit() and 1 <= int(choice) <= len(options):
             return int(choice)
+
         print(f"Введи число від 1 до {len(options)}.")
 
 
-def play_game():
-    show_intro()
-    name = input("Як тебе звати, мандрівнику? ").strip() or "Мандрівник"
-    treasures = 0
-    health = 3
+# Вибір персонажа
+def select_hero():
+    print("\n       DUNGEON CODE")
+    print("       СПИСОК ГЕРОЇВ")
 
-    print(f"\nВітаю, {name}! Ти стоїш перед входом до темного підземелля.")
+    show_hero(warrior)
+    show_hero(mage)
+    show_hero(archer)
+
+    choice = choose_action(
+        "Оберіть персонажа:",
+        [
+            "Артур (Воїн)",
+            "Елара (Маг)",
+            "Ліра (Лучниця)"
+        ]
+    )
+
+    if choice == 1:
+        return warrior
+    elif choice == 2:
+        return mage
+    else:
+        return archer
+
+
+# Основна гра
+def play_game(hero):
+    show_intro()
+
+    name = input("Як тебе звати, мандрівнику? ").strip() or "Мандрівник"
+
+    treasures = 0
+    health = hero["hp"]
+
+    print(f"\nВітаю, {name}!")
+    print(f"Твій герой: {hero['name']}")
+    print("Ти стоїш перед входом до темного підземелля.")
+
     path = choose_action(
         "Куди вирушиш?",
         ["До старої зали", "У вузький тунель"]
@@ -112,22 +126,27 @@ def play_game():
 
     if path == 1:
         print("\nУ залі ти знаходиш скриню.")
+
         action = choose_action(
             "Що зробиш?",
             ["Відкрити скриню", "Обережно оглянути кімнату"]
         )
+
         if action == 1:
             print("У скрині лежить старовинна монета!")
             treasures += 1
         else:
             print("Ти помічаєш монету біля колони та забираєш її.")
             treasures += 1
+
     else:
         print("\nТунель приводить тебе до підземного озера.")
+
         action = choose_action(
             "На березі щось блищить. Твоя дія:",
             ["Оглянути знахідку", "Повернутися назад"]
         )
+
         if action == 1:
             print("Це кристал підземелля! Ти додаєш його до скарбів.")
             treasures += 1
@@ -136,8 +155,14 @@ def play_game():
 
     print("\nПопереду — останні двері. На них загадка:")
     print("Що використовують програмісти для збереження історії змін у коді?")
+
     answer = input("Відповідь: ").strip().lower()
-    accepted = {"git", "система контролю версій", "систему контролю версій"}
+
+    accepted = {
+        "git",
+        "система контролю версій",
+        "систему контролю версій"
+    }
 
     if answer in accepted:
         print("Правильно! Двері відчиняються.")
@@ -145,23 +170,37 @@ def play_game():
     else:
         print("Двері не відчинилися, але ти знаходиш запасний вихід.")
 
+    # Результат пригоди
     print("\n=== РЕЗУЛЬТАТ ПРИГОДИ ===")
     print(f"Гравець: {name}")
+    print(f"Герой: {hero['name']}")
     print(f"Зібрано скарбів: {treasures}")
     print(f"Здоров'я: {health}")
+
     if treasures >= 2:
         print("Чудово! Ти успішно дослідив підземелля!")
     else:
         print("Пригода завершена. Спробуй ще раз, щоб знайти більше скарбів.")
 
 
+# Головна функція
 def main():
+    print("Вітаємо у грі Dungeon Code!")
+    print("Наші герої вирушають досліджувати підземелля.")
+
+    selected_hero = select_hero()
+
+    print("\nВи обрали героя:", selected_hero["name"])
+    print("Герой готовий до пригод!")
+
     while True:
-        play_game()
+        play_game(selected_hero)
+
         again = choose_action(
             "\nБажаєш зіграти ще раз?",
             ["Так", "Ні"]
         )
+
         if again == 2:
             print("Дякуємо за гру! До нових пригод!")
             break
